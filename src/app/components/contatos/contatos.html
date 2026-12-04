@@ -1,45 +1,91 @@
-<section class="mx-auto max-w-6xl">
+<section class="mx-auto max-w-3xl">
   <h1 class="mb-2 text-2xl font-bold text-slate-900">Contatos</h1>
 
-  @if (filtrando()) {
-    <p class="mb-6 text-sm text-slate-600">
-      Mostrando os contatos de um colaborador.
-      <a routerLink="/contatos" class="font-medium text-blue-600 hover:underline">Ver todos</a>
+  @if (colaboradorId() === null) {
+    <p class="text-slate-600">
+      Nenhum colaborador selecionado. Abra a
+      <a routerLink="/funcionarios" class="font-medium text-blue-600 hover:underline">lista de colaboradores</a>
+      e clique no ícone de contatos de uma pessoa.
     </p>
   } @else {
-    <p class="mb-6 text-sm text-slate-600">Contatos de todos os colaboradores.</p>
-  }
+    <p class="mb-6 text-sm text-slate-600">
+      Colaborador:
+      <span class="font-medium text-slate-900">
+        {{ colaboradorNome() || '#' + colaboradorId() }}
+      </span>
+      ·
+      <a routerLink="/funcionarios" class="font-medium text-blue-600 hover:underline">Voltar à lista</a>
+    </p>
 
-  @if (carregando()) {
-    <p role="status" class="text-slate-600">Carregando contatos...</p>
-  } @else if (erro()) {
-    <p role="alert" class="text-red-700">{{ erro() }}</p>
-  } @else {
-    <div class="overflow-x-auto rounded-lg border border-slate-200">
-      <table class="w-full text-left text-sm">
-        <thead class="bg-slate-100 text-slate-700">
-          <tr>
-            <th scope="col" class="p-3">ID</th>
-            <th scope="col" class="p-3">Colaborador</th>
-            <th scope="col" class="p-3">Tipo</th>
-            <th scope="col" class="p-3">Contato</th>
-          </tr>
-        </thead>
-        <tbody>
-          @for (contato of visiveis(); track $index) {
-            <tr class="border-t border-slate-200">
-              <td class="p-3">{{ contato.id }}</td>
-              <td class="p-3 font-medium">{{ contato.colaboradorNome }}</td>
-              <td class="p-3">{{ contato.tipo ?? '—' }}</td>
-              <td class="p-3">{{ contato.valor ?? contato.telefone ?? contato.email ?? '—' }}</td>
-            </tr>
-          } @empty {
+    <!-- Formulário de novo contato -->
+    <form
+      [formGroup]="form"
+      (ngSubmit)="cadastrar()"
+      class="mb-8 rounded-lg border border-slate-200 bg-white p-4 shadow-sm"
+    >
+      <h2 class="mb-3 text-lg font-semibold text-slate-900">Novo contato</h2>
+
+      <label for="numeroTelefone" class="mb-1 block text-sm font-medium text-slate-700">
+        Número de telefone
+      </label>
+      <div class="flex flex-col gap-3 sm:flex-row">
+        <input
+          id="numeroTelefone"
+          type="tel"
+          formControlName="numeroTelefone"
+          autocomplete="tel"
+          placeholder="+55 11 99999-0000"
+          class="w-full rounded-lg border border-gray-300 p-3 focus:border-blue-500 focus:ring-2 focus:ring-blue-500 focus:outline-none"
+        />
+        <button
+          type="submit"
+          [disabled]="salvando()"
+          class="rounded-lg bg-blue-600 px-6 py-3 font-semibold whitespace-nowrap text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
+        >
+          {{ salvando() ? 'Salvando...' : 'Cadastrar' }}
+        </button>
+      </div>
+
+      @if (form.controls.numeroTelefone.touched && form.controls.numeroTelefone.invalid) {
+        <p role="alert" class="mt-2 text-sm text-red-700">Informe o número de telefone.</p>
+      }
+      @if (erroCadastro()) {
+        <p role="alert" class="mt-2 rounded-md bg-red-50 px-3 py-2 text-sm text-red-700">
+          {{ erroCadastro() }}
+        </p>
+      }
+    </form>
+
+    <!-- Lista de contatos -->
+    <h2 class="mb-3 text-lg font-semibold text-slate-900">Contatos cadastrados</h2>
+
+    @if (carregando()) {
+      <p role="status" class="text-slate-600">Carregando contatos...</p>
+    } @else if (erro()) {
+      <p role="alert" class="text-red-700">{{ erro() }}</p>
+    } @else {
+      <div class="overflow-x-auto rounded-lg border border-slate-200">
+        <table class="w-full text-left text-sm">
+          <thead class="bg-slate-100 text-slate-700">
             <tr>
-              <td colspan="4" class="p-3 text-center text-slate-600">Nenhum contato encontrado.</td>
+              <th scope="col" class="p-3">ID</th>
+              <th scope="col" class="p-3">Telefone</th>
             </tr>
-          }
-        </tbody>
-      </table>
-    </div>
+          </thead>
+          <tbody>
+            @for (contato of contatos(); track contato.id) {
+              <tr class="border-t border-slate-200">
+                <td class="p-3">{{ contato.id }}</td>
+                <td class="p-3 font-medium">{{ contato.numeroTelefone }}</td>
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="2" class="p-3 text-center text-slate-600">Nenhum contato encontrado.</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
   }
 </section>
