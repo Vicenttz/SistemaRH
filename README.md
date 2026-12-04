@@ -1,59 +1,45 @@
 # SistemaRH
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.2.6.
+Aplicação de Recursos Humanos em **Angular** (standalone, zoneless, sem SSR) com **TailwindCSS**.
+UC: Tecnologia Frontend III — Prof. Vitor H. V. Reis.
 
-## Development server
+## Estrutura
 
-To start a local development server, run:
+| Pasta | Finalidade |
+| --- | --- |
+| `src/app/components/` | Componentes das telas (login, cadastro, lista-funcionarios, formulario-funcionarios, enderecos, contatos) |
+| `src/app/services/` | Serviços que se comunicam com a API (`auth`, `colaboradores`) |
+| `src/app/models/` | Modelos dos dados (`login-request`, `login-response`, `colaborador`) |
+| `src/app/guards/` | `authGuard`: bloqueia telas internas para quem não fez login |
+| `src/app/interceptors/` | `authInterceptor`: envia `Authorization: Bearer <token>` |
+| `src/environments/` | Configurações por ambiente (URL da API) |
 
-```bash
-ng serve
-```
+## Rotas
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+| Caminho | Componente | Acesso |
+| --- | --- | --- |
+| `/login` | Login | público |
+| `/cadastro` | Cadastro | público |
+| `/funcionarios` | ListaFuncionarios (tela "Colaboradores", `GET /usuarios`) | logado |
+| `/funcionarios/novo` | FormularioFuncionarios | logado |
+| `/enderecos` | Enderecos | logado |
+| `/contatos` | Contatos | logado |
 
-## Code scaffolding
+O caminho vazio e qualquer caminho inexistente redirecionam para `/login`.
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Funcionalidades
 
-```bash
-ng generate component component-name
-```
+- Login com a API (`POST /auth/login`); o token é guardado em memória, sessionStorage, localStorage e cookie.
+- Menu que muda conforme o login, com destaque da opção ativa e botão **Sair**.
+- Lista de colaboradores com estados de carregando, erro e lista vazia.
+- Ações por linha: **Editar** (abre o formulário), **Excluir** (`DELETE /usuarios/:id`), **Contatos** e **Endereços**.
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+## Como rodar
 
 ```bash
-ng test
+npm install
+npm start        # http://localhost:4200
+npm test
 ```
 
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+> Use apenas credenciais de teste e mantenha tokens fora de prints e commits.
