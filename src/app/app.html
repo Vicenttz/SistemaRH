@@ -1,9 +1,11 @@
 <nav class="flex flex-wrap items-center gap-4 bg-blue-600 p-4 text-white">
   @if (auth.estaLogado()) {
-    <a routerLink="/funcionarios">Lista de funcionários</a>
-    <a routerLink="/funcionarios/novo">Novo funcionário</a>
-    <a routerLink="/enderecos">Endereços</a>
-    <a routerLink="/contatos">Contatos</a>
+    <a routerLink="/funcionarios" routerLinkActive="font-bold underline"
+      [routerLinkActiveOptions]="{ exact: true }">Lista de funcionários</a>
+    <a routerLink="/funcionarios/novo" routerLinkActive="font-bold underline"
+      [routerLinkActiveOptions]="{ exact: true }">Novo funcionário</a>
+    <a routerLink="/enderecos" routerLinkActive="font-bold underline">Endereços</a>
+    <a routerLink="/contatos" routerLinkActive="font-bold underline">Contatos</a>
 
     <button
       type="button"
@@ -13,8 +15,8 @@
       Sair
     </button>
   } @else {
-    <a routerLink="/login">Login</a>
-    <a routerLink="/cadastro">Cadastro</a>
+    <a routerLink="/login" routerLinkActive="font-bold underline">Login</a>
+    <a routerLink="/cadastro" routerLinkActive="font-bold underline">Cadastro</a>
   }
 </nav>
 
