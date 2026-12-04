@@ -1,30 +1,44 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
-import { Funcionario } from '../../models/funcionario';
-import { FuncionarioService } from '../../services/funcionario';
+import { RouterLink } from '@angular/router';
+import { Colaborador } from '../../models/colaborador';
+import { ColaboradoresService } from '../../services/colaboradores';
 
 @Component({
-  imports: [],
+  imports: [RouterLink],
   selector: 'app-lista-funcionarios',
-  styleUrl: './lista-funcionarios.css',
   templateUrl: './lista-funcionarios.html',
+  styleUrl: './lista-funcionarios.css',
 })
 export class ListaFuncionarios implements OnInit {
-  private readonly funcionarioService = inject(FuncionarioService);
+  private readonly colaboradoresService = inject(ColaboradoresService);
 
-  protected readonly funcionarios = signal<Funcionario[]>([]);
+  protected readonly colaboradores = signal<Colaborador[]>([]);
   protected readonly carregando = signal(true);
-  protected readonly erro = signal<string | null>(null);
+  protected readonly erro = signal('');
+  protected readonly erroExclusao = signal('');
 
   ngOnInit(): void {
-    this.funcionarioService.listar().subscribe({
+    this.colaboradoresService.listar().subscribe({
       next: (lista) => {
-        this.funcionarios.set(lista);
+        this.colaboradores.set(lista);
         this.carregando.set(false);
       },
       error: () => {
-        this.erro.set('Não foi possível carregar os funcionários.');
+        this.erro.set('Não foi possível carregar os colaboradores.');
         this.carregando.set(false);
       },
+    });
+  }
+
+  protected excluir(colaborador: Colaborador): void {
+    if (!confirm(`Excluir o colaborador "${colaborador.nome}"?`)) return;
+
+    this.erroExclusao.set('');
+    this.colaboradoresService.excluir(colaborador.id).subscribe({
+      next: () =>
+        this.colaboradores.update((lista) => lista.filter((c) => c.id !== colaborador.id)),
+      error: () =>
+        this.erroExclusao.set(`Não foi possível excluir "${colaborador.nome}". O registro foi mantido.`),
     });
   }
 }
