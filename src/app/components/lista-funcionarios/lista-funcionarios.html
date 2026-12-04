@@ -47,12 +47,12 @@
                     <span aria-hidden="true">&#x1F5D1;</span>
                   </button>
                   <!-- Exercício 3: abre a tela de contatos -->
-                  <button type="button" routerLink="/contatos" title="Contatos" aria-label="Contatos"
+                  <button type="button" routerLink="/contatos" [queryParams]="{ colaborador: colaborador.id }" title="Contatos" aria-label="Contatos"
                     class="rounded border border-slate-300 p-2 hover:bg-slate-100">
                     <span aria-hidden="true">&#x260E;</span>
                   </button>
                   <!-- Exercício 4: abre a tela de endereços -->
-                  <button type="button" routerLink="/enderecos" title="Endereços" aria-label="Endereços"
+                  <button type="button" routerLink="/enderecos" [queryParams]="{ colaborador: colaborador.id }" title="Endereços" aria-label="Endereços"
                     class="rounded border border-slate-300 p-2 hover:bg-slate-100">
                     <span aria-hidden="true">&#x1F4CD;</span>
                   </button>

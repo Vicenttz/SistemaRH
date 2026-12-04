@@ -1,1 +1,51 @@
-<h1>Endereços</h1>
+<section class="mx-auto max-w-6xl">
+  <h1 class="mb-2 text-2xl font-bold text-slate-900">Endereços</h1>
+
+  @if (filtrando()) {
+    <p class="mb-6 text-sm text-slate-600">
+      Mostrando os endereços de um colaborador.
+      <a routerLink="/enderecos" class="font-medium text-blue-600 hover:underline">Ver todos</a>
+    </p>
+  } @else {
+    <p class="mb-6 text-sm text-slate-600">Endereços de todos os colaboradores.</p>
+  }
+
+  @if (carregando()) {
+    <p role="status" class="text-slate-600">Carregando endereços...</p>
+  } @else if (erro()) {
+    <p role="alert" class="text-red-700">{{ erro() }}</p>
+  } @else {
+    <div class="overflow-x-auto rounded-lg border border-slate-200">
+      <table class="w-full text-left text-sm">
+        <thead class="bg-slate-100 text-slate-700">
+          <tr>
+            <th scope="col" class="p-3">ID</th>
+            <th scope="col" class="p-3">Colaborador</th>
+            <th scope="col" class="p-3">Logradouro</th>
+            <th scope="col" class="p-3">Número</th>
+            <th scope="col" class="p-3">Bairro</th>
+            <th scope="col" class="p-3">Cidade/UF</th>
+            <th scope="col" class="p-3">CEP</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (endereco of visiveis(); track $index) {
+            <tr class="border-t border-slate-200">
+              <td class="p-3">{{ endereco.id }}</td>
+              <td class="p-3 font-medium">{{ endereco.colaboradorNome }}</td>
+              <td class="p-3">{{ endereco.logradouro ?? '—' }}</td>
+              <td class="p-3">{{ endereco.numero ?? '—' }}</td>
+              <td class="p-3">{{ endereco.bairro ?? '—' }}</td>
+              <td class="p-3">{{ endereco.cidade ?? '—' }}{{ endereco.estado ? '/' + endereco.estado : '' }}</td>
+              <td class="p-3">{{ endereco.cep ?? '—' }}</td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="7" class="p-3 text-center text-slate-600">Nenhum endereço encontrado.</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</section>
