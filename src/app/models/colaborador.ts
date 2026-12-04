@@ -1,3 +1,6 @@
+import { Contato } from './contato';
+import { Endereco } from './endereco';
+
 export interface Colaborador {
   id: number;
   nome: string;
@@ -7,6 +10,6 @@ export interface Colaborador {
   cpf: string | null;
   createdAt: string;
   updatedAt: string;
-  enderecos: unknown[];
-  contatos: unknown[];
+  enderecos: Endereco[];
+  contatos: Contato[];
 }
