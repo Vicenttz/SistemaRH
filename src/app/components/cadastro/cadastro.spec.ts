@@ -34,14 +34,14 @@ describe('Cadastro', () => {
     expect(el.textContent).toContain('As senhas não conferem.');
   });
 
-  it('envia POST /usuarios e vai para o login', async () => {
+  it('envia POST /auth/register e vai para o login', async () => {
     const fixture = TestBed.createComponent(Cadastro);
     const navegar = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
     await fixture.whenStable();
     const el = fixture.nativeElement as HTMLElement;
     preencher(el, { nome: 'Ana', email: 'ana@teste.com', senha: '123', 'confirmar-senha': '123' });
     el.querySelector('form')!.dispatchEvent(new Event('submit'));
-    const req = http.expectOne((r) => r.method === 'POST' && r.url.endsWith('/usuarios'));
+    const req = http.expectOne((r) => r.method === 'POST' && r.url.endsWith('/auth/register'));
     expect(req.request.body).toEqual({ nome: 'Ana', email: 'ana@teste.com', senha: '123' });
     req.flush({});
     expect(navegar).toHaveBeenCalledWith(['/login']);

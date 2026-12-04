@@ -13,9 +13,14 @@ export class ColaboradoresService {
     return this.http.get<Colaborador[]>(`${environment.apiUrl}/usuarios`);
   }
 
-  // ATENÇÃO: rota assumida (POST /usuarios). Confira na Collection do Postman.
+  // GET /usuarios/:id
+  obter(id: number): Observable<Colaborador> {
+    return this.http.get<Colaborador>(`${environment.apiUrl}/usuarios/${id}`);
+  }
+
+  // POST /auth/register (body: { nome, email, senha })
   cadastrar(dados: CadastroRequest): Observable<unknown> {
-    return this.http.post(`${environment.apiUrl}/usuarios`, dados);
+    return this.http.post(`${environment.apiUrl}/auth/register`, dados);
   }
 
   // Exercício 1: DELETE /usuarios/:id (passa pelo mesmo HttpClient e pelo interceptor)

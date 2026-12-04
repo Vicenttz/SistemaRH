@@ -1,15 +1,12 @@
-// ATENÇÃO: o JSON de exemplo traz "contatos": [] (vazio), então os campos abaixo são
-// suposições. Confira um colaborador com contatos na Collection do Postman e ajuste.
+// Formato conforme a Collection AgendaContatos (POST/GET /usuarios/:id/contatos).
 export interface Contato {
   id: number;
-  tipo?: string | null;
-  valor?: string | null;
-  telefone?: string | null;
-  email?: string | null;
+  numeroTelefone: string;
+  usuarioId?: number;
+  createdAt?: string;
+  updatedAt?: string;
 }
 
-// Contato acompanhado do colaborador a quem pertence (usado na tabela)
-export interface ContatoDoColaborador extends Contato {
-  colaboradorId: number;
-  colaboradorNome: string;
+export interface NovoContato {
+  numeroTelefone: string;
 }

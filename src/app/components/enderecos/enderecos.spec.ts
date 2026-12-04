@@ -9,7 +9,7 @@ describe('Enderecos', () => {
 
   const base = { dataNascimento: null, rg: null, cpf: null, createdAt: '', updatedAt: '', enderecos: [], contatos: [] };
   const usuarios = [
-    { ...base, id: 97, nome: 'adssenac', email: 'a@a.com', enderecos: [{ id: 1, logradouro: "Rua A", numero: "10", bairro: "Centro", cidade: "Rio", estado: "RJ", cep: "20000-000" }] },
+    { ...base, id: 97, nome: 'adssenac', email: 'a@a.com', enderecos: [{ id: 1, rua: "Rua A", numero: "10", bairro: "Centro", cidade: "Rio", estado: "RJ", cep: "20000-000" }] },
     { ...base, id: 98, nome: 'outro', email: 'b@b.com' },
   ];
 

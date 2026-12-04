@@ -1,20 +1,20 @@
+import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
-import { map, Observable } from 'rxjs';
-import { ContatoDoColaborador } from '../models/contato';
-import { ColaboradoresService } from './colaboradores';
+import { Observable } from 'rxjs';
+import { environment } from '../../environments/environment';
+import { Contato, NovoContato } from '../models/contato';
 
 @Injectable({ providedIn: 'root' })
 export class ContatosService {
-  private readonly colaboradores = inject(ColaboradoresService);
+  private readonly http = inject(HttpClient);
 
-  // Cada colaborador devolvido por GET /usuarios já traz a lista "contatos".
-  listar(): Observable<ContatoDoColaborador[]> {
-    return this.colaboradores.listar().pipe(
-      map((lista) =>
-        lista.flatMap((c) =>
-          (c.contatos ?? []).map((t) => ({ ...t, colaboradorId: c.id, colaboradorNome: c.nome })),
-        ),
-      ),
-    );
+  // GET /usuarios/:id/contatos
+  listar(usuarioId: number): Observable<Contato[]> {
+    return this.http.get<Contato[]>(`${environment.apiUrl}/usuarios/${usuarioId}/contatos`);
+  }
+
+  // POST /usuarios/:id/contatos  (body: { numeroTelefone })
+  criar(usuarioId: number, dados: NovoContato): Observable<Contato> {
+    return this.http.post<Contato>(`${environment.apiUrl}/usuarios/${usuarioId}/contatos`, dados);
   }
 }

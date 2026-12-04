@@ -21,7 +21,7 @@
           <tr>
             <th scope="col" class="p-3">ID</th>
             <th scope="col" class="p-3">Colaborador</th>
-            <th scope="col" class="p-3">Logradouro</th>
+            <th scope="col" class="p-3">Rua</th>
             <th scope="col" class="p-3">Número</th>
             <th scope="col" class="p-3">Bairro</th>
             <th scope="col" class="p-3">Cidade/UF</th>
@@ -33,7 +33,7 @@
             <tr class="border-t border-slate-200">
               <td class="p-3">{{ endereco.id }}</td>
               <td class="p-3 font-medium">{{ endereco.colaboradorNome }}</td>
-              <td class="p-3">{{ endereco.logradouro ?? '—' }}</td>
+              <td class="p-3">{{ endereco.rua ?? '—' }}</td>
               <td class="p-3">{{ endereco.numero ?? '—' }}</td>
               <td class="p-3">{{ endereco.bairro ?? '—' }}</td>
               <td class="p-3">{{ endereco.cidade ?? '—' }}{{ endereco.estado ? '/' + endereco.estado : '' }}</td>
