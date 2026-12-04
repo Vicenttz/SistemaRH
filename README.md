@@ -19,11 +19,11 @@ UC: Tecnologia Frontend III — Prof. Vitor H. V. Reis.
 | Caminho | Componente | Acesso |
 | --- | --- | --- |
 | `/login` | Login | público |
-| `/cadastro` | Cadastro (`POST /usuarios`) | público |
+| `/cadastro` | Cadastro (`POST /auth/register`) | público |
 | `/funcionarios` | ListaFuncionarios (tela "Colaboradores", `GET /usuarios`) | logado |
 | `/funcionarios/novo` | FormularioFuncionarios | logado |
 | `/enderecos` | Enderecos (aceita `?colaborador=id`) | logado |
-| `/contatos` | Contatos (aceita `?colaborador=id`) | logado |
+| `/contatos?colaborador=ID` | Contatos do colaborador (`GET` e `POST /usuarios/:id/contatos`) | logado |
 
 O caminho vazio e qualquer caminho inexistente redirecionam para `/login`.
 
@@ -33,7 +33,8 @@ O caminho vazio e qualquer caminho inexistente redirecionam para `/login`.
 - Menu que muda conforme o login, com destaque da opção ativa e botão **Sair**.
 - Lista de colaboradores com estados de carregando, erro e lista vazia.
 - Cadastro de conta com formulário reativo e confirmação de senha.
-- Telas de **Endereços** e **Contatos** com tabela (carregando, erro, vazio), lidas de `GET /usuarios`; os botões da lista abrem a tela filtrada pelo colaborador.
+- **Contatos:** formulário de novo contato no topo e, abaixo, a lista dos contatos do colaborador escolhido; ao cadastrar, a lista é atualizada.
+- **Endereços:** tabela (carregando, erro, vazio) lida de `GET /usuarios`, filtrável por colaborador.
 - Ações por linha: **Editar** (abre o formulário), **Excluir** (`DELETE /usuarios/:id`), **Contatos** e **Endereços**.
 
 ## Como rodar
