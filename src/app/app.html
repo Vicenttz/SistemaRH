@@ -1,0 +1,25 @@
+<nav class="flex flex-wrap items-center gap-4 bg-blue-600 p-4 text-white">
+  @if (auth.estaLogado()) {
+    <a routerLink="/lista-funcionarios" routerLinkActive="font-bold underline"
+      [routerLinkActiveOptions]="{ exact: true }">Lista de funcionários</a>
+    <a routerLink="/formulario-funcionarios" routerLinkActive="font-bold underline"
+      [routerLinkActiveOptions]="{ exact: true }">Novo funcionário</a>
+    <a routerLink="/enderecos" routerLinkActive="font-bold underline">Endereços</a>
+    <a routerLink="/contatos" routerLinkActive="font-bold underline">Contatos</a>
+
+    <button
+      type="button"
+      (click)="auth.logout()"
+      class="rounded-md px-3 py-2 text-sm font-medium text-slate-100 hover:text-white hover:underline"
+    >
+      Sair
+    </button>
+  } @else {
+    <a routerLink="/login" routerLinkActive="font-bold underline">Login</a>
+    <a routerLink="/cadastro" routerLinkActive="font-bold underline">Cadastro</a>
+  }
+</nav>
+
+<main class="p-6">
+  <router-outlet></router-outlet>
+</main>

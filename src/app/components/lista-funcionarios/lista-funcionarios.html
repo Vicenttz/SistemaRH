@@ -1,0 +1,73 @@
+<section class="mx-auto max-w-6xl">
+  <h1 class="mb-6 text-2xl font-bold text-slate-900">Colaboradores</h1>
+
+  @if (carregando()) {
+    <p role="status" class="text-slate-600">Carregando colaboradores...</p>
+  } @else if (erro()) {
+    <p role="alert" class="text-red-700">{{ erro() }}</p>
+  } @else {
+    @if (erroExclusao()) {
+      <p role="alert" class="mb-4 rounded-md bg-red-50 px-3 py-2 text-sm text-red-700">
+        {{ erroExclusao() }}
+      </p>
+    }
+
+    <div class="overflow-x-auto rounded-lg border border-slate-200">
+      <table class="w-full text-left text-sm">
+        <thead class="bg-slate-100 text-slate-700">
+          <tr>
+            <th scope="col" class="p-3">ID</th>
+            <th scope="col" class="p-3">Nome</th>
+            <th scope="col" class="p-3">E-mail</th>
+            <th scope="col" class="p-3">Nascimento</th>
+            <th scope="col" class="p-3">Contatos</th>
+            <th scope="col" class="p-3">Endereços</th>
+            <th scope="col" class="p-3">Ações</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (colaborador of colaboradores(); track colaborador.id) {
+            <tr class="border-t border-slate-200">
+              <td class="p-3">{{ colaborador.id }}</td>
+              <td class="p-3 font-medium">{{ colaborador.nome }}</td>
+              <td class="p-3">{{ colaborador.email }}</td>
+              <td class="p-3">{{ colaborador.dataNascimento ?? '—' }}</td>
+              <td class="p-3">{{ colaborador.contatos.length }}</td>
+              <td class="p-3">{{ colaborador.enderecos.length }}</td>
+              <td class="p-3">
+                <div class="flex gap-2">
+                  <!-- Exercício 2: abre o formulário de funcionários (/formulario-funcionarios) -->
+                  <button type="button" routerLink="/formulario-funcionarios" [queryParams]="{ colaborador: colaborador.id }" title="Editar" aria-label="Editar"
+                    class="rounded border border-slate-300 p-2 hover:bg-slate-100">
+                    <span aria-hidden="true">&#x270F;</span>
+                  </button>
+                  <!-- Exercício 1: exclui o colaborador da linha -->
+                  <button type="button" (click)="excluir(colaborador)" title="Excluir" aria-label="Excluir"
+                    class="rounded border border-slate-300 p-2 hover:bg-slate-100">
+                    <span aria-hidden="true">&#x1F5D1;</span>
+                  </button>
+                  <!-- Exercício 3: abre a tela de contatos -->
+                  <button type="button" routerLink="/contatos" [queryParams]="{ colaborador: colaborador.id }" title="Contatos" aria-label="Contatos"
+                    class="rounded border border-slate-300 p-2 hover:bg-slate-100">
+                    <span aria-hidden="true">&#x260E;</span>
+                  </button>
+                  <!-- Exercício 4: abre a tela de endereços -->
+                  <button type="button" routerLink="/enderecos" [queryParams]="{ colaborador: colaborador.id }" title="Endereços" aria-label="Endereços"
+                    class="rounded border border-slate-300 p-2 hover:bg-slate-100">
+                    <span aria-hidden="true">&#x1F4CD;</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="7" class="p-3 text-center text-slate-600">
+                Nenhum colaborador encontrado.
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</section>
